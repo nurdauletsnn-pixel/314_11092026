@@ -1,0 +1,20 @@
+{
+  "source": "results.csv",
+  "baseline_serial_s": 0.0046047166106291115,
+  "baseline_parallel_s": 0.18504690039553678,
+  "alpha_observed": 0.38987828564872945,
+  "alpha_stderr": 0.057072253751342276,
+  "r_squared": 0.8822951588390717,
+  "alpha_free_fit": 0.48328620746554407,
+  "free_slope": 0.5167137925344559,
+  "free_intercept": 0.9399471585699704,
+  "alpha_from_phase_timing_P1": 0.024279870023356586,
+  "thread_counts": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8
+  ]
+}

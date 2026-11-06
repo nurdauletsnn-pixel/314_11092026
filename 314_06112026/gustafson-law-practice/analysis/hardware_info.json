@@ -1,0 +1,20 @@
+{
+  "system": "Darwin",
+  "machine": "arm64",
+  "python": "3.12.2",
+  "logical_cpus": 8,
+  "cpu_brand": "Apple M2",
+  "physical_cpus": "8",
+  "logical_cpus_sysctl": "8",
+  "perf_cores": "4",
+  "eff_cores": "4",
+  "l1d_bytes": "65536",
+  "l1i_bytes": "131072",
+  "l2_bytes": "4194304",
+  "l2_perf_bytes": "16777216",
+  "l2_eff_bytes": "4194304",
+  "cacheline_bytes": "128",
+  "mem_bytes": "8589934592",
+  "model": "Mac14,2",
+  "thermal_note": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+}
