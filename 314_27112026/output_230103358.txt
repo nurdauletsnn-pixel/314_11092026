@@ -1,0 +1,70 @@
+Backend: omp | Logical Cores: 8 | Student: 230103358
+Parameters: N_T1=4,097,280 BINS_T1=59 ITERS_T2=39,750,000 PAD_STRIDE=32 ROWS_T3=15,312 SKEW_MOD=38 GRID=448x608 OMEGA=1.735
+
+==============================================================================
+TASK 1: Race-condition forensics & thread-private histogram
+==============================================================================
+  buggy run  1 @8T: lost=2,510,020 | max |hist-ref|=  43,213 | max |wsum-ref|=5.970162e+04
+  buggy run  2 @8T: lost=2,585,476 | max |hist-ref|=  44,514 | max |wsum-ref|=6.213521e+04
+  buggy run  3 @8T: lost=2,548,978 | max |hist-ref|=  43,831 | max |wsum-ref|=6.193240e+04
+  buggy run  4 @8T: lost=2,485,750 | max |hist-ref|=  42,675 | max |wsum-ref|=5.906831e+04
+  buggy run  5 @8T: lost=2,523,629 | max |hist-ref|=  43,322 | max |wsum-ref|=6.010116e+04
+  buggy run  6 @8T: lost=2,530,284 | max |hist-ref|=  43,462 | max |wsum-ref|=6.020624e+04
+  buggy run  7 @8T: lost=2,423,871 | max |hist-ref|=  42,784 | max |wsum-ref|=5.763411e+04
+  buggy run  8 @8T: lost=2,571,756 | max |hist-ref|=  44,248 | max |wsum-ref|=6.269330e+04
+  buggy run  9 @8T: lost=2,543,754 | max |hist-ref|=  45,134 | max |wsum-ref|=6.043735e+04
+  buggy run 10 @8T: lost=2,317,255 | max |hist-ref|=  39,844 | max |wsum-ref|=5.528595e+04
+  Total lost updates over 10 runs: 25,040,773
+  safe_hist_omp @1T:    23.93 ms | active workers=1/1 | worker_hits=[4097280]
+  safe_hist_omp @2T:    13.02 ms | active workers=2/2 | worker_hits=[2048640, 2048640]
+  safe_hist_omp @4T:     7.70 ms | active workers=4/4 | worker_hits=[1024320, 1024320, 1024320, 1024320]
+  safe_hist_omp @8T:     8.93 ms | active workers=8/8 | worker_hits=[512160, 512160, 512160, 512160, 512160, 512160, 512160, 512160]
+  [OK] safe_hist_omp is bit-identical across 1, 2, 4, 8 threads
+  max |safe w_sums - sequential float reference| = 1.601e-09
+
+==============================================================================
+TASK 2: Cache-line false sharing (MESI) vs padded thread state
+==============================================================================
+  @1T  unpadded=  0.115 s | padded=  0.120 s | padded speedup= 0.96x | exact equality OK
+  @2T  unpadded=  0.103 s | padded=  0.098 s | padded speedup= 1.05x | exact equality OK
+  @4T  unpadded=  0.101 s | padded=  0.101 s | padded speedup= 1.01x | exact equality OK
+  @8T  unpadded=  0.215 s | padded=  0.131 s | padded speedup= 1.64x | exact equality OK
+  Speedup (unpadded / padded) at 8 threads: 1.64x
+
+==============================================================================
+TASK 3: Workload skew - static prange vs balanced chunk scheduler
+==============================================================================
+  @1T static=  0.046 s (LIR 1.000x) | balanced=  0.046 s (LIR 1.000x) | max|diff|=0.0e+00
+  @2T static=  0.020 s (LIR 1.000x) | balanced=  0.019 s (LIR 1.002x) | max|diff|=0.0e+00
+  @4T static=  0.010 s (LIR 1.001x) | balanced=  0.010 s (LIR 1.003x) | max|diff|=0.0e+00
+  @8T static=  0.010 s (LIR 1.003x) | balanced=  0.010 s (LIR 1.006x) | max|diff|=0.0e+00
+  8T ops per thread static  : [962285, 960269, 963449, 961185, 961761, 962213, 961325, 961909]
+  8T ops per thread balanced: [958100, 958080, 958120, 964016, 964012, 964012, 964004, 964052]
+  [OK] Load Imbalance Ratio @8T: static 1.003x -> balanced 1.006x (< 1.15)
+
+==============================================================================
+TASK 4: Red-Black SOR Laplace solver
+==============================================================================
+  @1T    0.249 s | speedup= 1.00x | final max_delta=5.157e-02 | max_abs_diff vs 1T=0.0e+00
+  @2T    0.136 s | speedup= 1.83x | final max_delta=5.157e-02 | max_abs_diff vs 1T=0.0e+00
+  @4T    0.128 s | speedup= 1.95x | final max_delta=5.157e-02 | max_abs_diff vs 1T=0.0e+00
+  @8T    0.172 s | speedup= 1.44x | final max_delta=5.157e-02 | max_abs_diff vs 1T=0.0e+00
+  Residual history: sweep1=1.088e+02, sweep100=3.227e-01, sweep600=5.157e-02
+
+==============================================================================
+SUMMARY: wall-clock timings across 1, 2, 4, 8 OpenMP threads
+==============================================================================
+ Threads | T1 safe hist | T2 unpadded | T2 padded | T3 static | T3 balanced |   T4 SOR
+       1 |     23.93 ms |     0.115 s |   0.120 s |   0.046 s |     0.046 s |  0.249 s
+       2 |     13.02 ms |     0.103 s |   0.098 s |   0.020 s |     0.019 s |  0.136 s
+       4 |      7.70 ms |     0.101 s |   0.101 s |   0.010 s |     0.010 s |  0.128 s
+       8 |      8.93 ms |     0.215 s |   0.131 s |   0.010 s |     0.010 s |  0.172 s
+=== OPENMP PYTHON LAB VERIFICATION BUNDLE ===
+{
+  "instructor": "Instructor - Sufyan bin Uzayr",
+  "student_name": "Nurdaulet Serketay",
+  "student_id": 230103358,
+  "omp_layer": "omp",
+  "cpu_cores": 8,
+  "verification_digest": "609BDBE91E054F728E56"
+}
