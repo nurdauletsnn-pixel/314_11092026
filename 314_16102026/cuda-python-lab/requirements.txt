@@ -1,0 +1,5 @@
+numba>=0.58.0
+numpy
+scipy
+pytest>=7.4.0
+# cupy-cuda12x>=12.0.0   (only needed for Tasks 31+, not included here)
