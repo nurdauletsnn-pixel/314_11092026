@@ -1,0 +1,7 @@
+========================================================================
+TASK 2: Pseudo-Random Generator State Bottleneck
+========================================================================
+Target: 40,000,000 sample points, 4 threads
+Shared PRNG (mutex) : pi = 3.142696 | |error| = 1.10e-03 | 269.5 ms measured on 1,000,000 samples -> 10781 ms extrapolated to 40,000,000
+Independent PRNGs   : pi = 3.141453 | |error| = 1.40e-04 | 81.1 ms on 40,000,000 samples
+Speedup from eliminating generator locking: 133.0x (shared version is extrapolated from the measured sub-run; it is pure Python + mutex)

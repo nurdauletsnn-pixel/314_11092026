@@ -1,0 +1,14 @@
+========================================================================
+TASK 5: Thread Oversubscription Threshold
+========================================================================
+10,000 tasks, each = 100 x SHA-256 over a 4 KB block | cores = 8
+ Pool Size |  Execution Time (ms) |  Speedup vs 1 thread | Status
+         1 |               2398.9 |                1.00x | OK
+         4 |               4637.5 |                0.52x | OK
+         8 |               5129.2 |                0.47x | OK
+        16 |               5088.0 |                0.47x | <-- WORSENING (context-switch overhead)
+        32 |               4850.7 |                0.49x | OK
+       128 |               5839.9 |                0.41x | OK
+       256 |               6833.2 |                0.35x | OK
+
+Execution time starts worsening at pool size = 16 (beyond the useful parallelism of 8 cores).

@@ -1,0 +1,6 @@
+========================================================================
+TASK 3: Prefix Scan (Step Efficiency vs. Work Efficiency)
+========================================================================
+2,000,000 integers in [1,10], seed 230103358, 32 chunks
+Serial Time (ms): 1.528 | Parallel Time (ms): 1.227 | Speedup: 1.25x | Verification: PASS
+last element serial = 11007899, parallel = 11007899

@@ -1,0 +1,8 @@
+========================================================================
+TASK 4: IPC Overhead (CPU-only: no NVIDIA GPU)
+========================================================================
+           N |  Path A pipe/pickle (ms) |  Path B shared_memory (ms) | A/B
+     100,000 |                    66.71 |                      75.64 | 0.9x
+   1,000,000 |                    88.52 |                      68.66 | 1.3x
+  10,000,000 |                  1105.40 |                      83.32 | 13.3x
+Path A serialises (pickle) and copies the array through a kernel pipe buffer; Path B maps the same physical pages into both processes.

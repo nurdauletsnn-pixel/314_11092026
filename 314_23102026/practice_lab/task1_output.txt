@@ -1,0 +1,8 @@
+========================================================================
+TASK 1: Row-Major vs. Column-Major Parallel Cache Traversal
+========================================================================
+Student ID: 230103358 | logical cores: 8 | physical cores: 8
+Matrix 8000 x 8000 float64 (512 MB), 8 parallel workers
+Mode A (row-major slices)     :      10.16 ms   sum = 32001321.3869
+Mode B (column-major/strided) :      61.18 ms   sum = 32001321.3869
+Cache penalty factor (Mode B / Mode A) = 6.02x
