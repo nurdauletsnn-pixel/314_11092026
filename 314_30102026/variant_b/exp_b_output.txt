@@ -1,0 +1,10 @@
+
+--- Queue Contention Karp-Flatt Analysis ---
+P= 2 | Time= 3.665s | Speedup= 0.71x | Karp-Flatt e= 1.832
+P= 4 | Time= 3.647s | Speedup= 0.71x | Karp-Flatt e= 1.546
+P= 8 | Time= 4.043s | Speedup= 0.64x | Karp-Flatt e= 1.642
+T1=2.588s T4=3.647s T8=4.043s | runtime rises monotonically with P: False
+[B queue] P= 1 | Time=  2.588s | (baseline)
+[B queue] P= 2 | Time=  3.665s | Speedup= 0.71x | Eff=  35.3% | Karp-Flatt e=  1.832
+[B queue] P= 4 | Time=  3.647s | Speedup= 0.71x | Eff=  17.7% | Karp-Flatt e=  1.546
+[B queue] P= 8 | Time=  4.043s | Speedup= 0.64x | Eff=   8.0% | Karp-Flatt e=  1.642

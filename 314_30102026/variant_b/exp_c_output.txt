@@ -1,0 +1,6 @@
+[C buffered] P= 1 | Time=  0.474s | (baseline)
+[C buffered] P= 2 | Time=  0.269s | Speedup= 1.76x | Eff=  88.1% | Karp-Flatt e=  0.135
+[C buffered] P= 4 | Time=  0.175s | Speedup= 2.71x | Eff=  67.8% | Karp-Flatt e=  0.159
+[C buffered] P= 8 | Time=  0.181s | Speedup= 2.62x | Eff=  32.7% | Karp-Flatt e=  0.294
+S8 = 2.62x (target > 5.0) | e(8) = 0.294 (target <= 0.05)
+Volume 10,000,000 items (25x the 400,000 of Exp B); reduction sums per P: {1: 29999994, 2: 29999990, 4: 29999988, 8: 29999952}

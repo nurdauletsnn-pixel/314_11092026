@@ -1,0 +1,13 @@
+[A k=1 (fine)] P= 1 | Time= 19.145s | (baseline)
+[A k=1 (fine)] P= 2 | Time= 17.283s | Speedup= 1.11x | Eff=  55.4% | Karp-Flatt e=  0.805
+[A k=1 (fine)] P= 4 | Time= 18.742s | Speedup= 1.02x | Eff=  25.5% | Karp-Flatt e=  0.972
+[A k=1 (fine)] P= 8 | Time= 18.782s | Speedup= 1.02x | Eff=  12.7% | Karp-Flatt e=  0.978
+   S8 = 1.02x
+
+[A k=10000 (coarse)] P= 1 | Time=  6.382s | (baseline)
+[A k=10000 (coarse)] P= 2 | Time=  3.266s | Speedup= 1.95x | Eff=  97.7% | Karp-Flatt e=  0.023
+[A k=10000 (coarse)] P= 4 | Time=  1.793s | Speedup= 3.56x | Eff=  89.0% | Karp-Flatt e=  0.041
+[A k=10000 (coarse)] P= 8 | Time=  1.419s | Speedup= 4.50x | Eff=  56.2% | Karp-Flatt e=  0.111
+   S8 = 4.50x
+
+Dispatch starvation proof: T8(k=1) = 18.78s vs T8(coarse) = 1.42s (13.2x slower with micro-tasks)
