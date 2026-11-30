@@ -1,0 +1,13 @@
+========================================================================
+TASK 5: The Overhead Crossover Point
+========================================================================
+Threads for parallel version: 8
+           N |  Serial (ms) |  Parallel (ms) | Faster
+         100 |       0.0007 |         0.0641 | serial
+       1,000 |       0.0010 |         0.0602 | serial
+      10,000 |       0.0037 |         0.0814 | serial
+     100,000 |       0.0290 |         0.1571 | serial
+   1,000,000 |       0.2953 |         0.2068 | parallel
+  10,000,000 |       4.3310 |         4.6803 | serial
+
+Crossover: multi-threading shifts from SLOWER to FASTER between N = 100,000 and N = 1,000,000

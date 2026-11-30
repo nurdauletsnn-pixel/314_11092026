@@ -1,0 +1,16 @@
+232ea04 - 2026-11-30 17:50:06 +0500 : Week 8 | feat: task 9 git audit script
+7f541e9 - 2026-11-30 17:50:06 +0500 : Week 8 | feat: tasks 6-8 race condition, contention, report
+cc1eade - 2026-11-30 17:50:06 +0500 : Week 8 | feat: tasks 3-5 gustafson, speedup limits, pool sizing
+cfb6372 - 2026-11-30 17:50:06 +0500 : Week 8 | feat: task 2 amdahl scaling
+6c62695 - 2026-11-30 17:49:48 +0500 : Week 8 | feat: task 1 baseline execution
+7cf65af - 2026-11-30 17:49:12 +0500 : Week 7 | feat: CUDA Python lab modules 1-3 (tasks 1-25), tests, autograder
+b8e9e6e - 2026-11-30 17:46:54 +0500 : Week 6 | feat: CUDA lecture lab 01 sections 1-6 + report + Colab notebook
+b1cef83 - 2026-11-30 17:46:26 +0500 : Week 6 | feat: CUDA lab 02 tasks 1-4 + verification README
+20af266 - 2026-11-30 17:44:13 +0500 : Week 5 | feat: OpenMP-style Python lab (Monte Carlo, Mandelbrot, heat stencil)
+6a0479e - 2026-11-27 13:49:36 +0500 : Add OpenMP Python lab 27.11.2026 - 230103358
+3b1d2cc - 2026-11-06 13:40:55 +0500 : chore: move gustafson-law-practice into 314_06112026
+c9ea572 - 2026-09-25 10:36:49 +0500 : Add OpenMP Amdahl lab results to 314_25092026
+ef47391 - 2026-09-18 14:19:20 +0500 : week 3 practice
+9cda1fc - 2026-09-18 11:07:26 +0500 : add week 3 tasks
+aca9cfa - 2026-09-11 14:17:56 +0500 : Add the task for practice
+bfc48ee - 2026-09-11 11:02:00 +0500 : Submit Lab Practicum 01 solutions

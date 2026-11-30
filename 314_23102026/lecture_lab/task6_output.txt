@@ -1,0 +1,12 @@
+========================================================================
+TASK 6: Synchronization Cost & Data Loss
+========================================================================
+--- 4 threads, 2,000,000 increments each, NO synchronization (native nogil code) ---
+Expected final value : 8,000,000
+Actual final value   : 3,422,755
+Updates lost to race : 4,577,245  (57.22 % of updates lost)   [7.5 ms]
+
+--- correct version: threading.Lock around every increment (Python) ---
+Final value with Lock: 8,000,000 (correct: True)
+Python loop without lock : 258.7 ms | with Lock: 1311.7 ms
+Wall-clock penalty introduced by the lock: +1053.0 ms (5.07x)

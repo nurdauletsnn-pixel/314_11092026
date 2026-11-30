@@ -1,0 +1,11 @@
+========================================================================
+TASK 1: Hardware Probe & Serial Baseline
+========================================================================
+Student ID : 230103358
+OS         : Darwin 25.2.0 (arm64)
+CPU model  : Apple M2
+Logical cores (os.cpu_count) : 8 | physical cores: 8
+Elements   : 20,000,000 float64 (seed = 230103358)
+Sum        : 10002610.937620
+Std dev    : 0.28863889
+Wall-clock (serial sum + std) : 67.968 ms

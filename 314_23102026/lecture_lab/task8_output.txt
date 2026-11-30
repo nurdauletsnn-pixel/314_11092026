@@ -1,0 +1,9 @@
+========================================================================
+TASK 8: Compute Geometry - tiled CPU matrix multiplication (no NVIDIA GPU)
+========================================================================
+1024x1024 float64, threads via prange
+Variant               Runtime (ms)  vs non-tiled  Correct
+non-tiled (i-j-k)            328.7         1.00x     True
+tiled 16x16                  132.8         2.48x     True
+tiled 64x64                  131.2         2.51x     True
+Cache-miss latency shows up as the runtime gap: tiling keeps a block of B in L1/L2 and reuses it.

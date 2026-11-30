@@ -1,0 +1,9 @@
+========================================================================
+TASK 4: Work Stealing & Scheduling Under Skew
+========================================================================
+1000 items, cost = sleep(0.0001*(i%20)), 4 workers
+Strategy                            Total (ms)   Finish delta max-min (ms)
+A: Static equal blocks                   301.0                        11.3
+B: Dynamic queue, chunk=1                296.2                         1.6
+B: Dynamic queue, chunk=5                300.0                        10.1
+Dynamic scheduling lets a worker that finishes early take the next chunk, so the first-to-last finish gap shrinks versus static equal blocks.
