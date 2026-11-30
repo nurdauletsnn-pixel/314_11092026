@@ -1,0 +1,112 @@
+{
+  "context": {
+    "git_user": "nurdauletsnn-pixel",
+    "logical_cores": 8,
+    "cache_line_bytes": 128,
+    "cpu_model": "Apple M2",
+    "cpu_sig": "arm64::arm::8",
+    "instance_seed": 13732893690962519812,
+    "affinity_cpus": null,
+    "affinity_supported": false,
+    "python": "3.12.2",
+    "os": "Darwin arm64"
+  },
+  "benchmark": {
+    "timings": {
+      "stride_1": {
+        "elapsed_ns": 170937500,
+        "ns_per_update": 2.8489583333333335,
+        "voluntary_cs": 0,
+        "involuntary_cs": 380,
+        "bytes_apart": 8
+      },
+      "stride_4": {
+        "elapsed_ns": 175287333,
+        "ns_per_update": 2.92145555,
+        "voluntary_cs": 0,
+        "involuntary_cs": 734,
+        "bytes_apart": 32
+      },
+      "stride_8": {
+        "elapsed_ns": 165824292,
+        "ns_per_update": 2.7637382,
+        "voluntary_cs": 0,
+        "involuntary_cs": 341,
+        "bytes_apart": 64
+      },
+      "stride_16": {
+        "elapsed_ns": 164496834,
+        "ns_per_update": 2.7416139,
+        "voluntary_cs": 0,
+        "involuntary_cs": 95,
+        "bytes_apart": 128
+      },
+      "private": {
+        "elapsed_ns": 60436000,
+        "ns_per_update": 1.0072666666666668,
+        "voluntary_cs": 0,
+        "involuntary_cs": 45,
+        "bytes_apart": 64
+      }
+    },
+    "finals": {
+      "stride_1": [
+        11389088363127649028,
+        7089747061904502533,
+        2790405760681356038,
+        16937808533167761159
+      ],
+      "stride_4": [
+        11389088363127649028,
+        7089747061904502533,
+        2790405760681356038,
+        16937808533167761159
+      ],
+      "stride_8": [
+        11389088363127649028,
+        7089747061904502533,
+        2790405760681356038,
+        16937808533167761159
+      ],
+      "stride_16": [
+        11389088363127649028,
+        7089747061904502533,
+        2790405760681356038,
+        16937808533167761159
+      ],
+      "private": [
+        11389088363127649028,
+        7089747061904502533,
+        2790405760681356038,
+        16937808533167761159
+      ]
+    },
+    "iters": 60000000
+  },
+  "parity": {
+    "stride_1": true,
+    "stride_4": true,
+    "stride_8": true,
+    "stride_16": true,
+    "private": true
+  },
+  "llvm": {
+    "store_i64_count": 3,
+    "load_i64_count": 2,
+    "python_object_fallback": false,
+    "ir_chars": 3845,
+    "ir_excerpt": [
+      "store i64 %arg.seed, ptr %.66, align 8",
+      "store i64 %.reass, ptr %.66, align 8, !alias.scope !6, !noalias !0",
+      "store i64 %.220, ptr %.66, align 8"
+    ]
+  },
+  "gil": {
+    "threads_1": 29832959,
+    "threads_4": 123990250,
+    "updates_per_thread": 300000,
+    "slowdown_4_vs_1_for_4x_work": 1.0390374786490337
+  },
+  "quick_mode": false,
+  "verification_passed": true
+}
