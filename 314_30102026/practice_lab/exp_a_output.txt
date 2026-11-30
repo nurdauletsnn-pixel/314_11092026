@@ -1,0 +1,5 @@
+Execution Cores: 8 | CPU: Apple M2
+[A serial tail] P= 1 | Time=  3.678s | (baseline)
+[A serial tail] P= 2 | Time=  2.128s | Speedup= 1.73x | Eff=  86.4% | Karp-Flatt e=  0.157
+[A serial tail] P= 4 | Time=  1.365s | Speedup= 2.69x | Eff=  67.4% | Karp-Flatt e=  0.162
+e(4)/e(2) = 1.03  (instructor check: within [0.80, 1.25] -> OK)

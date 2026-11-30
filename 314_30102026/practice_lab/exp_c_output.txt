@@ -1,0 +1,4 @@
+[C privatized] P= 1 | Time=  0.495s | (baseline)
+[C privatized] P= 2 | Time=  0.266s | Speedup= 1.86x | Eff=  93.1% | Karp-Flatt e=  0.074
+[C privatized] P= 4 | Time=  0.158s | Speedup= 3.13x | Eff=  78.1% | Karp-Flatt e=  0.093
+E4 = 78.1% (instructor check: > 70% -> OK); T4 < T1: True

@@ -1,0 +1,4 @@
+[B contention] P= 1 | Time=  4.525s | (baseline)
+[B contention] P= 2 | Time= 12.759s | Speedup= 0.35x | Eff=  17.7% | Karp-Flatt e=  4.639
+[B contention] P= 4 | Time= 12.303s | Speedup= 0.37x | Eff=   9.2% | Karp-Flatt e=  3.292
+Negative speedup check: T4 (12.303s) > T1 (4.525s)? True
