@@ -1,0 +1,11 @@
+N=8000 items, K(i) = 1 + floor((i/40)^2), p = P_phys = 8
+strategy                T_wall ms   lambda
+1 block static             5595.9    2.364
+2 cyclic static            3382.3    1.011
+3 dynamic C=1              3454.8    1.002
+3 dynamic C=8              3538.4    1.010
+3 dynamic C=64             3688.2    1.060
+3 dynamic C=512            4550.8    1.448
+Optimal chunk C* = 1 (lowest wall time)
+
+VERIFY_HASH[PHASE4]: 419935D6EABDEB9C (P_log=8)

@@ -1,0 +1,27 @@
+P_phys=8 P_log=8 cache line=128 B | M = 16,000,000 updates | 1 warm-up + 5 timed runs
+
+Table 1A - stride sensitivity at p = P_phys = 8
+stride  bytes   median ms    IQR ms    Mops/s
+     1      8       551.3      52.1     29.02
+     2     16       504.6      32.1     31.71
+     4     32       524.8      49.4     30.49
+     8     64       506.6      28.6     31.58
+    16    128       472.8      31.9     33.84
+    32    256       490.1      22.1     32.64
+Execution time drops precipitously at stride None = n/a bytes (coherence granule on this CPU)
+
+Table 1B - Karp-Flatt series, stride = 1 (8 B)
+   p       T ms       S       E     e(p)
+   1     1918.2    1.00    1.00      nan
+   2     1049.3    1.83    0.91    0.094
+   4      599.0    3.20    0.80    0.083
+   8      530.9    3.61    0.45    0.173
+
+Table 1B - Karp-Flatt series, stride = 16 (128 B)
+   p       T ms       S       E     e(p)
+   1     1959.7    1.00    1.00      nan
+   2     1036.7    1.89    0.95    0.058
+   4      604.0    3.24    0.81    0.078
+   8      543.6    3.61    0.45    0.174
+
+VERIFY_HASH[PHASE1]: 5FB017D8B3231311 (P_log=8)

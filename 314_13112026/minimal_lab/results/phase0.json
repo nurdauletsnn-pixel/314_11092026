@@ -1,0 +1,14 @@
+{
+  "hw": {
+    "cpu": "Apple M2",
+    "p_phys": 8,
+    "p_log": 8,
+    "line": 128,
+    "l1d": 65536,
+    "l2": 4194304,
+    "l3": null,
+    "python_os": "Python 3.12.2 / Darwin arm64"
+  },
+  "latency_ns": 64.224625,
+  "tag": "VERIFY_HASH[PHASE0]: 97077DE76E509BED (P_log=8)"
+}

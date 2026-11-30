@@ -1,0 +1,28 @@
+P_phys=8 P_log=8 | strong N=1,200,000 | weak N0=200,000
+
+Strong scaling (Amdahl)
+  p       T ms       S       E
+  1      928.5    1.00    1.00
+  2      487.3    1.91    0.95
+  3      344.2    2.70    0.90
+  4      281.8    3.30    0.82
+  5      270.9    3.43    0.69
+  6      257.4    3.61    0.60
+  7      247.5    3.75    0.54
+  8      239.5    3.88    0.48
+Serial fraction s = T_StageA(1)/T1 = 0.0276 | Amdahl S_inf = 36.2 | theoretical S(P_log=8) = 6.70 | observed = 3.88
+
+Weak scaling (Gustafson)
+  p       T ms   E_weak   S_Gust
+  1      149.8     1.00     1.00
+  2      158.9     0.94     1.95
+  3      175.6     0.85     2.84
+  4      202.5     0.74     3.69
+  5      239.8     0.62     4.56
+  6      273.8     0.55     5.42
+  7      299.8     0.50     6.24
+  8      330.5     0.45     7.06
+
+P_log == P_phys: no SMT; check the P-core -> E-core boundary in the table above.
+
+VERIFY_HASH[PHASE2]: 4220667FFF55851A (P_log=8)

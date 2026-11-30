@@ -1,0 +1,16 @@
+P_phys = 8 | L1d=65536 L2=4194304 L3=None bytes
+Sustained DRAM bandwidth: 30.40 GB/s | sustained Python compute: 0.7058 GFLOP/s | ridge point I* = 0.02322 FLOP/B
+
+N=256 | footprint 3*N^2*8 = 1.57 MB | max|V1-V2| = 0.00e+00
+variant         median ms   GFLOP/s  W_tile B  I FLOP/B   %roof
+V1 naive            410.7    0.0817         -     0.125   11.6%
+V2 reordered        150.5    0.2229         -     0.125   31.6%
+V3 BS=8             342.1    0.0981      1536      0.67   13.9%   max|V3-V2|=0.0e+00
+V3 BS=16            233.5    0.1437      6144      1.33   20.4%   max|V3-V2|=0.0e+00
+V3 BS=32            184.9    0.1815     24576      2.67   25.7%   max|V3-V2|=0.0e+00
+V3 BS=64            220.1    0.1524     98304      5.33   21.6%   max|V3-V2|=0.0e+00
+V3 BS=96            285.0    0.1177    221184      8.00   16.7%   max|V3-V2|=0.0e+00
+V3 BS=128           338.8    0.0990    393216     10.67   14.0%   max|V3-V2|=0.0e+00
+Optimal tile BS* = 32: W_tile = 24576 B vs L1d = 65536 B, L2 = 4194304 B
+
+VERIFY_HASH[PHASE3]: E57DDC8B7C3969D1 (P_log=8)
