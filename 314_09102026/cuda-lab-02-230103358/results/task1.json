@@ -1,0 +1,24 @@
+{
+  "A_uniform": {
+    "mean_ms": 194.23173331306316,
+    "std_ms": 5.6117359916692235
+  },
+  "B_interleaved_divergence": {
+    "mean_ms": 188.83691659430042,
+    "std_ms": 1.5737357136214487
+  },
+  "C_warp_aligned": {
+    "mean_ms": 198.17977900383994,
+    "std_ms": 15.07624828212999
+  },
+  "_meta": {
+    "N": 4096,
+    "iters": 100,
+    "device": {
+      "name": "NONE - Numba CUDA simulator (no NVIDIA GPU on this machine)",
+      "cc": "n/a (simulated)",
+      "sms": "n/a",
+      "simulated": true
+    }
+  }
+}
