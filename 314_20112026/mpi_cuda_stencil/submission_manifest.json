@@ -1,0 +1,68 @@
+{
+  "GITHUB_USERNAME": "nurdauletsnn-pixel",
+  "mpi_ranks": 4,
+  "cart_dims": [
+    2,
+    2
+  ],
+  "instance_seed": 7945081879451985528,
+  "gpu_uuid": "GPU-f10d2c80-578d-5090-c29f-40218e9053d0",
+  "simulated": false,
+  "global_grid": [
+    512,
+    512
+  ],
+  "local_padded_shape": [
+    258,
+    258
+  ],
+  "steps": 400,
+  "dt": 1.583268993534322e-06,
+  "dx": 0.001949317738791423,
+  "kappa_max": 0.23999962497115201,
+  "dt_max": 3.9581724838358046e-06,
+  "serialized_ms": 1093.0861410000148,
+  "overlapped_ms": 1496.215678999988,
+  "overlap_speedup": 0.7305672279350733,
+  "energy_trace": [
+    {
+      "step": 0,
+      "energy": 0.10265336950868109,
+      "l2_residual": 0.0
+    },
+    {
+      "step": 100,
+      "energy": 0.1025961719307682,
+      "l2_residual": 1.168945088297537e-05
+    },
+    {
+      "step": 200,
+      "energy": 0.10256378101740019,
+      "l2_residual": 1.1144389696554201e-05
+    },
+    {
+      "step": 300,
+      "energy": 0.10253665718283586,
+      "l2_residual": 1.0885979562715374e-05
+    },
+    {
+      "step": 400,
+      "energy": 0.10251217343942018,
+      "l2_residual": 1.0687628702573822e-05
+    }
+  ],
+  "energy_monotone_nonincreasing": true,
+  "parity_max_diff": 0.0,
+  "parity_passed": true,
+  "ptx_audit": {
+    "available": true,
+    "counts": {
+      "st.shared.f64": 5,
+      "ld.shared.f64": 5,
+      "bar.sync": 1
+    },
+    "passed": true
+  },
+  "ptx_audit_passed": true,
+  "forbidden_gather_used": false
+}
