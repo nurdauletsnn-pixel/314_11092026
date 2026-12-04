@@ -1,0 +1,10 @@
+{
+  "probe_n": 2432098,
+  "probe_s": 1.5116816000081599,
+  "rate_units_per_s": 1608869.2221873123,
+  "target_s": 15.0,
+  "n_target": 24133038,
+  "K1": 24133038,
+  "mbits": 6,
+  "expected_keep_per_worker": 377078
+}
