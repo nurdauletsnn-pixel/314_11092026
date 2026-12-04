@@ -1,0 +1,55 @@
+PASS  task1: logs/task1.jsonl exists
+PASS  task1: 21 records (expected 21)
+PASS  task1: required telemetry fields present in every record
+PASS  task1: worker PIDs distinct from parent PID (threads excepted)
+PASS  task1: timestamps chronological
+PASS  task1: every multi-worker output hash matches the p=1 baseline hash
+PASS  task2: logs/task2.jsonl exists
+PASS  task2: 12 records (expected 12)
+PASS  task2: required telemetry fields present in every record
+PASS  task2: worker PIDs distinct from parent PID (threads excepted)
+PASS  task2: timestamps chronological
+PASS  task2: every multi-worker output hash matches the p=1 baseline hash
+PASS  task3: logs/task3.jsonl exists
+PASS  task3: 12 records (expected 12)
+PASS  task3: required telemetry fields present in every record
+PASS  task3: worker PIDs distinct from parent PID (threads excepted)
+PASS  task3: timestamps chronological
+PASS  task3: every multi-worker output hash matches the p=1 baseline hash
+PASS  task4: logs/task4.jsonl exists
+PASS  task4: 10 records (expected 10)
+PASS  task4: required telemetry fields present in every record
+PASS  task4: worker PIDs distinct from parent PID (threads excepted)
+PASS  task4: timestamps chronological
+PASS  task4: every multi-worker output hash matches the p=1 baseline hash
+FAIL  task3: final grid SHA-256 equals task2 bit-for-bit
+FAIL  total recorded wall-clock 1,721s >= 7,000s (117 min)
+PASS  git: 5 commits touching this folder so far (commit RESULTS.txt afterwards -> need >= 6 in total)
+FAIL  git: commit span 29 min (need >= 105)
+INFO  workload scale factor(s) used: [0.1] (1.0 = full run)
+
+task  variant    p    T1 (s)    Tp (s)    S(p)    E(p)   e(p) KF
+----------------------------------------------------------------
+task1 process    2     19.22      8.23    2.34   1.168   -0.1435
+task1 process    4     19.22      3.69    5.21   1.303   -0.0775
+task1 process    8     19.22      2.47    7.78   0.973    0.0040
+task1 thread     2     19.22     21.57    0.89   0.445    1.2451
+task1 thread     4     19.22     22.09    0.87   0.217    1.1994
+task1 thread     8     19.22     23.82    0.81   0.101    1.2739
+
+task2 ipc-pool   2    110.95     89.07    1.25   0.623    0.6056
+task2 ipc-pool   4    110.95     46.27    2.40   0.599    0.2228
+task2 ipc-pool   8    110.95     23.63    4.69   0.587    0.1006
+
+task3 shm-barrier 2     96.52     42.69    2.26   1.131   -0.1155
+task3 shm-barrier 4     96.52     21.95    4.40   1.099   -0.0301
+task3 shm-barrier 8     96.52      8.46   11.41   1.427   -0.0427
+
+task4 dynamic    4     41.85      7.00    5.97   1.494   -0.1101
+task4 dynamic    8     41.85      3.54   11.83   1.479   -0.0463
+task4 medium     4     41.85      7.12    5.87   1.469   -0.1064
+task4 medium     8     41.85      3.70   11.31   1.413   -0.0418
+task4 static     4     41.85     13.10    3.19   0.798    0.0841
+task4 static     8     41.85      7.71    5.43   0.679    0.0677
+
+RESULT: SOME CHECKS FAILED
