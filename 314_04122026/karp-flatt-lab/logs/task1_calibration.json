@@ -1,0 +1,10 @@
+{
+  "probe_n": 15599,
+  "probe_s": 17.321257700008573,
+  "rate_units_per_s": 900.5697086298924,
+  "target_s": 78.0,
+  "n_target": 70244,
+  "N_full_for_T1_target": 70244,
+  "N_sub_used": 17561,
+  "note": "sweeps use N/4; baseline T1 measured on N/4"
+}
